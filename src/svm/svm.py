@@ -1,8 +1,9 @@
 import numpy as np
 
 class SVM:
-    def __init__(self, C: float, seed: int = 0):
+    def __init__(self, C: float, T: int = 1000, seed: int = 0):
         self._C = C
+        self._T = T
         self._rng = np.random.default_rng(seed)
 
     def fit(self, X, y):
@@ -19,7 +20,7 @@ class SVM:
 
         for k, cls in enumerate(self.classes_):
             y_k = np.where(y == cls, 1, -1)
-            self.W_[k] = self._binary_fit(X, y = y_k)
+            self.W_[k] = self._binary_fit(X, y = y_k, T = self._T)
         
         return self
 

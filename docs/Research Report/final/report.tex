@@ -1,0 +1,416 @@
+% Template for Elsevier CRC journal article
+% version 1.2 dated 09 May 2011
+
+% This file (c) 2009-2011 Elsevier Ltd.  Modifications may be freely made,
+% provided the edited file is saved under a different name
+
+% This file contains modifications for Procedia Computer Science
+
+% Changes since version 1.1
+% - added "procedia" option compliant with ecrc.sty version 1.2a
+%   (makes the layout approximately the same as the Word CRC template)
+% - added example for generating copyright line in abstract
+
+%-----------------------------------------------------------------------------------
+
+%% This template uses the elsarticle.cls document class and the extension package ecrc.sty
+%% For full documentation on usage of elsarticle.cls, consult the documentation "elsdoc.pdf"
+%% Further resources available at http://www.elsevier.com/latex
+
+%-----------------------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                          %%
+%% Important note on usage                                  %%
+%% -----------------------                                  %%
+%% This file should normally be compiled with PDFLaTeX      %%
+%% Using standard LaTeX should work but may produce clashes %%
+%%                                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The '3p' and 'times' class options of elsarticle are used for Elsevier CRC
+%% The 'procedia' option causes ecrc to approximate to the Word template
+\documentclass[3p,times,procedia]{elsarticle}
+\flushbottom
+
+%% The `ecrc' package must be called to make the CRC functionality available
+\usepackage{ecrc}
+\usepackage[bookmarks=false]{hyperref}
+    \hypersetup{colorlinks,
+      linkcolor=blue,
+      citecolor=blue,
+      urlcolor=blue}
+%\usepackage{amsmath}
+
+
+%% The ecrc package defines commands needed for running heads and logos.
+%% For running heads, you can set the journal name, the volume, the starting page and the authors
+
+
+%% set the starting page if not 1
+\firstpage{1}
+
+
+%% Give the author list to appear in the running head
+%% Example \runauth{C.V. Radhakrishnan et al.}
+\runauth{Ștefan-Lucian Grămadă}
+
+
+
+%% Hereafter the template follows `elsarticle'.
+%% For more details see the existing template files elsarticle-template-harv.tex and elsarticle-template-num.tex.
+
+%% Elsevier CRC generally uses a numbered reference style
+%% For this, the conventions of elsarticle-template-num.tex should be followed (included below)
+%% If using BibTeX, use the style file elsarticle-num.bst
+
+%% End of ecrc-specific commands
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The amssymb package provides various useful mathematical symbols
+
+\usepackage{amssymb}
+%% The amsthm package provides extended theorem environments
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{comment}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers after \end{frontmatter}.
+%% \usepackage{lineno}
+
+%% natbib.sty is loaded by default. However, natbib options can be
+%% provided with \biboptions{...} command. Following options are
+%% valid:
+
+%%   round  -  round parentheses are used (default)
+%%   square -  square brackets are used   [option]
+%%   curly  -  curly braces are used      {option}
+%%   angle  -  angle brackets are used    <option>
+%%   semicolon  -  multiple citations separated by semi-colon
+%%   colon  - same as semicolon, an earlier confusion
+%%   comma  -  separated by comma
+%%   numbers-  selects numerical citations
+%%   super  -  numerical citations as superscripts
+%%   sort   -  sorts multiple citations according to order in ref. list
+%%   sort&compress   -  like sort, but also compresses numerical citations
+%%   compress - compresses without sorting
+%%
+%% \biboptions{authoryear}
+
+% \biboptions{}
+
+% if you have landscape tables
+\usepackage[figuresright]{rotating}
+%\usepackage{harvard}
+% put your own definitions here:x
+%   \newcommand{\cZ}{\cal{Z}}
+%   \newtheorem{def}{Definition}[section]
+%   ...
+
+% add words to TeX's hyphenation exception list
+%\hyphenation{author another created financial paper re-commend-ed Post-Script}
+
+% declarations for front matter
+
+%\pagenumbering{gobble}
+
+% additions for this report
+\usepackage{booktabs}
+\graphicspath{{../../../results/figures/}}
+\newcommand{\pending}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+\begin{frontmatter}
+
+\dochead{\huge{Machine learning course (ML)}}%
+
+\title{\textbf{Support Vector Machine Approaches to Human Activity Recognition Using Smartphone Sensors}}
+
+\author{Ștefan-Lucian Grămadă}
+
+\address{Department of Computer Science, Babe\c s-Bolyai University\\1, M. Kog\u alniceanu Street, 400084, Cluj-Napoca, Romania\\E-mail: stefan.gramada@stud.ubbcluj.ro}
+
+\begin{abstract}
+Human activity recognition from the inertial sensors of a smartphone is a well established problem with direct applications in health monitoring, assisted living and context aware mobile services. This report reviews the support vector machine approaches proposed for this task on the public UCI HAR benchmark, together with the feature selection and deep learning alternatives that are usually compared against them. It then presents an experimental study in which a linear multiclass support vector machine trained with the Pegasos stochastic sub-gradient algorithm, implemented from scratch, is compared with the LinearSVC implementation of scikit-learn. Both models use a one-vs-rest decomposition over the 561 engineered features of the data set. The hyperparameters are selected by stratified 10-fold cross-validation and the final models are evaluated on the held out test subjects with hand written measures, including per class and per hyperplane precision, recall, F-measure, ROC and precision-recall curves and confidence intervals. The Pegasos model reaches a test accuracy of 96.2\% and a macro F-measure of 96.3\%, close to the 96.7\% obtained by LinearSVC and to the 96\% reported for the original Gaussian kernel baseline. As in the literature, the main source of error is the confusion between sitting and standing. To understand the decisions of the models, the outputs are explained with SHAP, which has an exact closed form for linear models. The explanations are checked for additivity and faithfulness and are used to identify the sensor signals that drive each class and the features responsible for the sitting and standing confusion. A critical discussion of the reviewed methodologies, data sources and results shows that subject independent evaluation and explainability are still treated unevenly in the literature, and the report closes with directions for further work.
+\end{abstract}
+
+\begin{keyword}
+human activity recognition \sep support vector machines \sep Pegasos \sep smartphone sensors
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}\label{introduction}
+
+Human activity recognition, abbreviated HAR, is the task of identifying automatically what a person is doing, such as walking, climbing stairs, sitting or lying down, from signals recorded by sensors that the person carries or wears. Every modern smartphone contains a triaxial accelerometer and a triaxial gyroscope, so the phone itself can act as an unobtrusive and inexpensive activity monitor. The usual pipeline cuts the raw inertial signals into short overlapping windows, computes a vector of time and frequency domain features for every window and passes these vectors to a supervised classifier. The UCI HAR data set, recorded from 30 volunteers who carried a smartphone on the waist and described by 561 engineered features, has become the reference benchmark for this pipeline~\cite{anguita2013}.
+
+Support vector machines, abbreviated SVMs, were the classifier chosen by the authors of the data set for their reference results~\cite{anguita2013} and for an on device implementation with reduced arithmetic precision~\cite{DBLP:conf/iwaal/AnguitaGOPR12}. They have remained a strong baseline ever since, both alone and combined with feature selection~\cite{ahmed2020,helmi2021}, and they are the reference against which deep learning models are usually compared~\cite{ronao2016,zhao2018,xia2020}. Accuracy alone, however, is not enough when the predictions are used in health related applications. A user also needs to know why an activity was recognised, which sensor signals support the decision and when the model should not be trusted.
+
+The purpose of this report is threefold. First, it reviews the recent SVM based approaches to smartphone HAR on UCI HAR and the deep learning alternatives evaluated on the same data. Second, it presents an experimental study in which a linear multiclass SVM trained with Pegasos~\cite{Shalev-Shwartz2011} and implemented from scratch is compared with a library implementation, using a specified evaluation protocol. Third, it explains the outputs of both models with SHAP~\cite{DBLP:conf/nips/LundbergL17}, checks that the explanations are faithful to the models and uses them to analyse the errors that remain.
+
+The report is structured as follows. Section~\ref{relevance} discusses the theoretical and practical relevance of the topic and its application domains. Section~\ref{literature} reviews the approaches proposed in the literature and the results they report. Section~\ref{method} describes the models, the evaluation protocol and the explainability method used in the experimental study, and Section~\ref{results} presents the experimental results. Section~\ref{discussion} analyses the reviewed approaches and the obtained results from a critical perspective, and Section~\ref{conclusions} concludes the report and outlines further work.
+
+\section{Importance and relevance of the topic}\label{relevance}
+
+From a practical perspective, activity information is the basis of many applications. In ambient assisted living, the daily activity profile of an elderly person living alone can reveal a decline in mobility or long periods of inactivity, and it can trigger an alarm after a fall~\cite{DBLP:conf/iwaal/AnguitaGOPR12}. Rehabilitation, chronic disease management, fitness tracking and context aware mobile services rely on the same information, since the time spent walking or sitting is an objective health indicator. Since all these applications run on battery powered devices, the classifier has to be accurate, robust to differences between users and phone placements and cheap enough to run continuously on the device~\cite{DBLP:conf/iwaal/AnguitaGOPR12,garciagonzalez2020}. 
+
+From a theoretical perspective, smartphone HAR is a representative multiclass problem with high dimensional, strongly correlated features and a natural grouping of the samples by subject. Support vector machines are well suited to such data because they learn the separating hyperplane with the largest margin, which controls the capacity of the model independently of the dimension of the feature space, and because kernel functions extend them to classes that are not linearly separable~\cite{cortes1995}. Their open questions, such as multiclass extensions and hyperparameter selection, are reviewed in~\cite{cervantes2020}. Stochastic solvers such as Pegasos make the training cost independent of the number of training samples for a fixed accuracy, which is relevant for retraining on the device~\cite{Shalev-Shwartz2011}. Finally, the problem is a good test case for explainable machine learning, since its features have a physical meaning and the expected behaviour of a correct model can be checked against domain knowledge, for instance the role of gravity for the distinction between lying, sitting and standing.
+
+\section{Recent approaches and reported results}\label{literature}
+
+The approaches reviewed here classify the six activities walking, walking upstairs, walking downstairs, sitting, standing and lying on UCI HAR, and are grouped into SVM based approaches on the engineered features and deep learning approaches on the raw signals.
+
+\subsection{The UCI HAR data set and the original SVM baseline}
+
+Anguita et al.~\cite{anguita2013} recorded 30 volunteers aged between 19 and 48 years who performed the six activities while carrying a Samsung Galaxy S II smartphone on the waist. The accelerometer and the gyroscope were sampled at 50\,Hz, the acceleration was separated into a body component and a gravity component by a low pass filter and the signals were cut into windows of 2.56\,s with an overlap of 50\%. For every window, 561 features were computed, among them means, standard deviations, extreme values, energies, entropies, autoregressive coefficients, frequency band energies and angles between mean vectors. The subjects were divided into a training group with 70\% of the volunteers and a test group with the remaining 30\%, which gives 7352 training windows and 2947 test windows. The reference classifier was a one-vs-all multiclass SVM with Gaussian kernels and hyperparameters selected by 10-fold cross-validation. It reached an accuracy of 96\% on the test windows. Lying was recognised without errors, while sitting had the lowest recall, about 88\%, because 57 sitting windows were classified as standing.
+
+An earlier work of the same group~\cite{DBLP:conf/iwaal/AnguitaGOPR12} proposed a hardware friendly multiclass SVM that uses fixed point arithmetic, which reduces the memory, processor time and energy needed on the phone. On a preliminary version of the data with 17 accelerometer features, the floating point SVM reached 89.3\% and the 8 bit fixed point version 89.0\%, which shows that the precision of the arithmetic can be reduced considerably with little loss of accuracy. The same group later extended the data set with postural transitions and proposed a transition aware system that combines the probabilistic outputs of consecutive SVM predictions with heuristic filtering~\cite{reyesortiz2016}.
+
+\subsection{SVM based approaches with feature selection}
+
+Several later works keep the engineered features but reduce their number before the SVM is trained. Ahmed et al.~\cite{ahmed2020} proposed a hybrid model in which a filter step ranks the features and a wrapper step based on sequential floating forward search~\cite{pudil1994} selects the final subset, which is then classified with a one-vs-all SVM. On the six activity version of UCI HAR the selected subset reached an accuracy of 98.13\%. Helmi et al.~\cite{helmi2021} proposed a metaheuristic feature selection method that combines the gradient based optimizer~\cite{ahmadianfar2020} with operators of the grey wolf optimizer~\cite{mirjalili2014}. Each candidate subset is scored by training a multiclass SVM. The method reduced the 561 features to 304 on average and reached a mean accuracy of 98\% on UCI HAR, outperforming the other optimisers in a Wilcoxon test.
+
+\subsection{Deep learning approaches}
+
+Deep learning approaches avoid the manual design of features and learn them from the raw inertial signals of each window. Ronao and Cho~\cite{ronao2016} proposed a one dimensional convolutional network over the six raw accelerometer and gyroscope channels, which reached 94.79\% on the test subjects of UCI HAR and 95.75\% when the Fourier transform of the signals was added to the input. In their own comparison an SVM on hand crafted features reached 94.61\% and was better than the network on the stationary activities. Zhao et al.~\cite{zhao2018} proposed a deep residual bidirectional network with long short-term memory cells over nine raw signals, with an accuracy of 93.6\% and an F-measure of 93.5\%. Xia et al.~\cite{xia2020} placed a two layer recurrent network before convolutional layers and replaced the fully connected layer with global average pooling, which gave 95.78\% on UCI HAR. Table~\ref{tab:literature} summarises the reported results.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Approaches evaluated on the six activity version of UCI HAR and the accuracy reported by their authors on the test subjects.}
+\label{tab:literature}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Work & Model & Input & Accuracy \\
+\midrule
+Anguita et al.~\cite{anguita2013} & Gaussian SVM, one-vs-all & 561 features & 96.00\% \\
+Ahmed et al.~\cite{ahmed2020} & SFFS selection and SVM & selected features & 98.13\% \\
+Helmi et al.~\cite{helmi2021} & GBOGWO selection and SVM & 304 features on average & 98.00\% \\
+Ronao and Cho~\cite{ronao2016} & convolutional network & 6 raw signals & 94.79\% \\
+Ronao and Cho~\cite{ronao2016} & convolutional network & raw signals and FFT & 95.75\% \\
+Zhao et al.~\cite{zhao2018} & residual bidirectional LSTM & 9 raw signals & 93.60\% \\
+Xia et al.~\cite{xia2020} & LSTM followed by CNN & raw signals & 95.78\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explainability of the model outputs}
+
+None of the reviewed works explains the individual predictions of its classifier. The feature selection methods~\cite{ahmed2020,helmi2021} give a global indication of which features matter, but only as a by-product of the search for accuracy, and the deep learning models~\cite{ronao2016,zhao2018,xia2020} are treated as black boxes. SHAP~\cite{DBLP:conf/nips/LundbergL17} is a model agnostic framework that assigns to every feature of an input its contribution to the output of the model. The contributions are the Shapley values of a cooperative game in which the features are the players and the model output is the payoff, and they are the only additive attributions that satisfy the properties of local accuracy, missingness and consistency. For linear models with independent features the Shapley values have an exact closed form, which makes SHAP a natural choice for the linear SVMs studied in this report.
+
+\section{Methodology of the experimental study}\label{method}
+
+\subsection{Data and models}
+
+The experiments use the original split of UCI HAR into 7352 training windows from 21 subjects and 2947 test windows from 9 other subjects, with the 561 features as provided, already normalised to $[-1, 1]$. The classes are moderately balanced, with between 986 and 1407 training windows per activity. Both models are linear one-vs-rest classifiers. For every activity $k$ a weight vector $w_k$ is learnt that separates the windows of class $k$, labelled $y_i = +1$, from all other windows, labelled $y_i = -1$, and a window $x$ is assigned to the class with the highest score,
+\[
+\hat{y} = \arg\max_{k} \; f_k, \qquad f_k = w_k^\top x + b_k .
+\]
+The first model is a from scratch implementation of Pegasos~\cite{Shalev-Shwartz2011}. Each binary problem minimises the regularised hinge loss of the soft margin SVM~\cite{cortes1995},
+\[
+\min_{w} \; \frac{\lambda}{2} \lVert w \rVert^2 + \frac{1}{n} \sum_{i=1}^{n} \max\{0,\, 1 - y_i w^\top x_i\},
+\]
+where $n$ is the number of training windows and $\lambda = \frac{1}{Cn}$ links the regularisation strength to the usual parameter $C$. At iteration $t$ a training window $i_t$ is drawn at random, the step size is $\eta_t = \frac{1}{\lambda t}$ and the weights are updated by a stochastic sub-gradient step,
+\[
+w_{t+1} = \left[1 - \eta_t \lambda\right] w_t + \eta_t \, \mathbf{1}\!\left[y_{i_t} w_t^\top x_{i_t} < 1\right] y_{i_t} x_{i_t} .
+\]
+The implementation has no bias term, so $b_k = 0$, and it has two hyperparameters, $C$ and the number of iterations $T$. The second model is LinearSVC from scikit-learn, which solves the same one-vs-rest problem with a squared hinge loss, a bias term and a deterministic coordinate descent solver, and whose only hyperparameter is $C$.
+
+\subsection{Evaluation protocol}
+
+The hyperparameters are selected on the training set only, by stratified 10-fold cross-validation with the macro averaged F-measure as criterion. The grid contains $C \in \{0.01, 0.1, 1, 10, 100\}$ for both models and $T \in \{10^3, 5 \cdot 10^3, 2 \cdot 10^4, 5 \cdot 10^4, 10^5, 2 \cdot 10^5, 5 \cdot 10^5\}$ for Pegasos. The selected models are evaluated again by 10-fold cross-validation and then trained on the whole training set and evaluated once on the test subjects. All measures are implemented by hand and computed per class, including the areas under the ROC and precision-recall curves. The macro average gives every class the same weight,
+\[
+F_1^{\text{macro}} = \frac{1}{K} \sum_{k=1}^{K} \frac{2 \, P_k R_k}{P_k + R_k},
+\]
+where $P_k$ and $R_k$ are the precision and the recall of class $k$ and $K = 6$. For every cross-validated measure the mean $\bar{x}$, the standard deviation $s$ and a 95\% confidence interval $\bar{x} \pm t_{0.975,\,k-1} \, s / \sqrt{k}$ based on the Student distribution with $k = 10$ folds are reported. Since every class has its own hyperplane, each hyperplane is also evaluated on its own as a binary classifier that predicts class $k$ whenever $f_k > 0$.
+
+\subsection{Explaining the outputs with SHAP}
+
+The score $f_k$ of every class is explained with SHAP~\cite{DBLP:conf/nips/LundbergL17}. With the training set as background distribution and under the assumption of independent features, the SHAP value of feature $j$ for class $k$ and window $x$ is
+\[
+\phi_{kj} = w_{kj} \, x_j - w_{kj} \, \mu_j ,
+\]
+where $\mu_j$ is the mean of feature $j$ over the training windows. The values are additive, which means that every score decomposes exactly into a base value and the contributions of the 561 features,
+\[
+f_k = w_k^\top \mu + b_k + \sum_{j=1}^{561} \phi_{kj} .
+\]
+This property is verified numerically for every test window. The global importance of a feature is its mean absolute SHAP value over the test windows and the six classes. The importances are also summed over 18 groups of features, one for each of the 17 sensor signals from which the features are derived and one for the angle features. The confusion between sitting and standing is analysed through the margin $f_{\text{STANDING}} - f_{\text{SITTING}}$, whose SHAP values are the differences of the SHAP values of the two classes. Finally, the faithfulness of the explanations is tested by deletion. For every test window the $m$ features with the largest absolute SHAP value for the predicted class are replaced by their background mean, and the resulting accuracy is compared with the accuracy obtained when $m$ random features are replaced, averaged over five random draws. If the explanations are faithful, the accuracy has to drop much faster in the first case.
+
+\section{Experimental results}\label{results}
+
+\subsection{Hyperparameter selection}
+
+Figure~\ref{fig:tuning} shows the cross-validated macro F-measure of Pegasos over the grid. The number of iterations has a much stronger effect than $C$. With $10^3$ iterations, which is less than one pass over the training windows, the F-measure stays below 0.72 for every $C$, and it increases steadily up to 0.985 for $5 \cdot 10^5$ iterations, which corresponds to about 68 passes. The selected combination is $C = 1$ and $T = 5 \cdot 10^5$. For LinearSVC the F-measure varies only between 0.980 and 0.988 over the grid and the best value is also reached for $C = 1$. The fact that the best Pegasos models are found at the largest $T$ of the grid suggests that the stochastic solver had not fully converged and that a larger number of iterations could still bring a small improvement.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{tuning_svm_pegasos_heatmap.pdf}
+\caption{Macro F-measure of the Pegasos SVM in stratified 10-fold cross-validation on the training set, for every combination of the regularisation parameter $C$ and the number of iterations $T$.}
+\label{fig:tuning}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{confusion_matrix_svm_pegasos.pdf}
+\caption{Confusion matrix of the Pegasos SVM on the test subjects. Rows are the true activities and columns the predicted ones.}
+\label{fig:confusion}
+\end{minipage}
+\end{figure}
+
+\subsection{Overall performance}
+
+Table~\ref{tab:overall} compares the two models in cross-validation and on the test subjects. In cross-validation, LinearSVC reaches a macro F-measure of 0.988 and Pegasos 0.985, and the two confidence intervals overlap. On the test subjects the accuracy is 96.7\% for LinearSVC and 96.2\% for Pegasos, which means a difference of 14 windows out of 2947. Both values are slightly above the 96\% reported for the Gaussian kernel SVM of the original baseline~\cite{anguita2013}, which indicates that the engineered features make the six classes almost linearly separable and that a kernel brings little on this data.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Macro averaged results of the two models in stratified 10-fold cross-validation on the training set, given as mean and standard deviation over the folds, and on the test subjects.}
+\label{tab:overall}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Cross-validation} & \multicolumn{2}{c}{Test subjects} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Measure & Pegasos & LinearSVC & Pegasos & LinearSVC \\
+\midrule
+Accuracy & $0.9835 \pm 0.0043$ & $0.9869 \pm 0.0046$ & 0.9620 & 0.9667 \\
+Precision & $0.9851 \pm 0.0039$ & $0.9879 \pm 0.0042$ & 0.9646 & 0.9695 \\
+Recall & $0.9849 \pm 0.0037$ & $0.9879 \pm 0.0042$ & 0.9617 & 0.9664 \\
+F-measure & $0.9848 \pm 0.0039$ & $0.9879 \pm 0.0042$ & 0.9625 & 0.9671 \\
+ROC AUC & $0.9993 \pm 0.0004$ & $0.9994 \pm 0.0004$ & 0.9956 & 0.9965 \\
+PR AUC & $0.9971 \pm 0.0016$ & $0.9970 \pm 0.0017$ & 0.9848 & 0.9883 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cross-validated values are about two percentage points higher than the test values for both models. The folds are stratified by activity but not grouped by subject, so windows of the same volunteer, and even overlapping windows of the same recording, appear both in the training and in the validation folds. Cross-validation therefore measures performance on known subjects, while the test set measures performance on new subjects, and the gap between the two is an estimate of the cost of generalising to a new person.
+
+\subsection{Per class performance}
+
+Table~\ref{tab:perclass} gives the per class results on the test subjects and Figure~\ref{fig:confusion} the confusion matrix of Pegasos. The three dynamic activities and lying are recognised with F-measures between 0.97 and 1.00. Sitting and standing are the hardest classes for both models, with F-measures between 0.91 and 0.94. Pegasos classifies 58 of the 491 sitting windows as standing and LinearSVC 59, which is almost exactly the 57 windows reported for the original baseline~\cite{anguita2013}. The error is therefore a property of the data and of the waist position of the phone rather than of a particular classifier. The other errors concern the dynamic activities, mainly walking upstairs classified as walking.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Per class recall and F-measure of the two models on the 2947 test windows.}
+\label{tab:perclass}
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Recall} & \multicolumn{2}{c}{F-measure} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Activity & Windows & Pegasos & LinearSVC & Pegasos & LinearSVC \\
+\midrule
+Lying & 537 & 0.9888 & 1.0000 & 0.9935 & 0.9981 \\
+Sitting & 491 & 0.8737 & 0.8676 & 0.9157 & 0.9191 \\
+Standing & 532 & 0.9662 & 0.9793 & 0.9261 & 0.9371 \\
+Walking & 496 & 0.9960 & 1.0000 & 0.9821 & 0.9822 \\
+Walking downstairs & 420 & 0.9690 & 0.9833 & 0.9819 & 0.9916 \\
+Walking upstairs & 471 & 0.9766 & 0.9682 & 0.9756 & 0.9744 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+The evaluation of the individual hyperplanes reveals a difference between the two implementations that the final accuracy hides. When the standing hyperplane of Pegasos is used on its own with the rule $f_k > 0$, its precision on the test subjects is only 0.81, compared with 0.91 for LinearSVC, and its sitting hyperplane has a precision of 0.90 against 0.97. Without a bias term the Pegasos hyperplanes have to pass through the origin, so their individual thresholds are poorly placed, but the argmax over the six scores compensates for this, which explains why the multiclass accuracy is almost unchanged.
+
+\subsection{Explainability of the model outputs}
+
+The SHAP values reproduce the scores of both models exactly. The largest difference between a score and the sum of its base value and its 561 contributions is $1.2 \cdot 10^{-13}$ for Pegasos and $4.3 \cdot 10^{-14}$ for LinearSVC, which is the level of floating point rounding. The two models also explain their outputs in a very similar way. The Spearman rank correlation between their global feature importances is 0.92, and they share 12 of their 15 most important features and 17 of their 20 most important features, although they were trained with different losses and solvers.
+
+Figure~\ref{fig:shaptop} shows the global importance for Pegasos. No single feature dominates, since the most important one, the entropy of the gyroscope jerk along the X axis, accounts for only 3.2\% of the total importance for Pegasos and 3.6\% for LinearSVC. The ranking is led by two families of features, the entropies of the jerk signals, which measure how irregular the movement is, and the statistics of the gravity component of the acceleration, which describe the orientation of the phone. The per class rankings separate these roles clearly. Lying is driven for both models by the energy, mean, minimum and maximum of the gravity acceleration along the X axis and by the angle between the X axis and the mean gravity vector, which is physically expected because the X axis of a waist mounted phone is vertical in every activity except lying. The three dynamic activities are driven by the entropies and extreme values of the body acceleration jerk, while sitting and standing are driven by the entropy of the gyroscope jerk along the X axis together with gravity features.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{shap_top_features_svm_pegasos.pdf}
+\caption{The 15 most important features of the Pegasos SVM on the test subjects. The importance of a feature is its mean absolute SHAP value over the windows and the six classes, given as a share of the total importance.}
+\label{fig:shaptop}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{shap_signal_groups.pdf}
+\caption{SHAP importance aggregated over the features derived from each sensor signal, for both models, as a share of the total importance. The angle group contains the seven angles between mean vectors.}
+\label{fig:shapgroups}
+\end{minipage}
+\end{figure}
+
+Figure~\ref{fig:shapgroups} aggregates the importance over the sensor signals. The gravity acceleration is the most important signal for Pegasos with 15.8\% of the total importance and the second most important for LinearSVC with 11.7\%, after the gyroscope jerk with 12.6\%. Since the gravity acceleration contributes 40 of the 561 features, its importance per feature is about twice the average, and the same holds for the seven angle features. The magnitude signals contribute 13 features each and less than 3.5\% of the importance each, which suggests that they are largely redundant with the triaxial signals.
+
+
+The explanations also clarify the confusion between sitting and standing. For the 58 sitting windows that Pegasos predicts as standing and the 59 that LinearSVC predicts as standing, the SHAP values of the margin $f_{\text{STANDING}} - f_{\text{SITTING}}$ were compared with those of the correctly classified sitting windows. For both models, the features whose contribution changes most are the mean, minimum and maximum of the gravity acceleration along the Y axis, followed by the gyroscope jerk entropy along the X axis and the angle between the Y axis and the mean gravity vector. For Pegasos the mean gravity along the Y axis alone shifts the margin by 3.87 towards standing, and for LinearSVC by 0.94, the difference in scale reflecting the larger norm of the Pegasos weights. The misclassified sitting windows therefore have a phone orientation that resembles standing, which is consistent with an upright trunk while sitting and confirms that the error comes from the waist position of the phone rather than from the classifier. Figure~\ref{fig:shapsample} shows a typical misclassified window, chosen as the one with the median margin. Its two largest contributions, the gyroscope entropies along the X axis, still favour sitting, but they are outweighed by many smaller contributions in favour of standing, among them autoregressive coefficients of the gyroscope signals and the magnitude of the gravity acceleration.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{shap_sitting_standing_sample_svm_pegasos.pdf}
+\caption{SHAP explanation of a sitting test window that Pegasos predicts as standing. The bars show the ten largest contributions to the difference between the standing and the sitting scores. Positive contributions favour standing and negative ones favour sitting.}
+\label{fig:shapsample}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{shap_deletion_test.pdf}
+\caption{Test accuracy when the features of every window are replaced by their background mean, in the order of decreasing absolute SHAP value for the predicted class or in random order. The horizontal axis is logarithmic above one feature.}
+\label{fig:deletion}
+\end{minipage}
+\end{figure}
+
+Finally, Figure~\ref{fig:deletion} and Table~\ref{tab:deletion} show the deletion test. Replacing only the most important feature of every window by its background mean reduces the accuracy of Pegasos from 96.2\% to 90.5\% and that of LinearSVC from 96.7\% to 86.1\%, whereas replacing one random feature leaves both accuracies unchanged. After ten features the accuracy falls below 64\% for both models, while ten random features cost less than one percentage point, and after 100 features it reaches about 11\% to 13\%, below the level of a random guess among six classes, whereas 100 random features still leave more than 90\%. The slight recovery at 200 features appears because so many features are then at their mean that every score approaches its base value. The explanations are therefore faithful to the models, since the features they mark as important are precisely the ones the predictions depend on.
+
+
+\begin{table}[t]
+\centering
+\small
+\caption{Test accuracy of the deletion test for selected numbers of replaced features. The random order is averaged over five draws.}
+\label{tab:deletion}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+ & & \multicolumn{9}{c}{Replaced features} \\
+\cmidrule(l){3-11}
+Model & Order & 0 & 1 & 2 & 5 & 10 & 20 & 50 & 100 & 200 \\
+\midrule
+Pegasos & SHAP & 0.962 & 0.905 & 0.802 & 0.661 & 0.585 & 0.475 & 0.300 & 0.110 & 0.213 \\
+Pegasos & random & 0.962 & 0.962 & 0.962 & 0.962 & 0.960 & 0.956 & 0.946 & 0.926 & 0.864 \\
+LinearSVC & SHAP & 0.967 & 0.861 & 0.823 & 0.675 & 0.633 & 0.484 & 0.207 & 0.128 & 0.195 \\
+LinearSVC & random & 0.967 & 0.966 & 0.965 & 0.964 & 0.963 & 0.958 & 0.940 & 0.907 & 0.814 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}\label{discussion}
+
+\subsection{Methodology}
+
+The reviewed works share the same data and the same subject independent split, which makes their results comparable in principle, but the way the models are selected differs considerably. The original baseline selects the hyperparameters by cross-validation on the training subjects and reports a single test result~\cite{anguita2013}. The feature selection methods evaluate many candidate subsets with an SVM and report the accuracy of the best one~\cite{ahmed2020,helmi2021}. Unless the test subjects are kept strictly outside this search, the reported accuracy is optimistic, and this separation is difficult to verify from the published descriptions. The deep learning works train networks with many hyperparameters and usually report the best configuration~\cite{ronao2016,zhao2018,xia2020}, without confidence intervals or repeated runs, so differences of one or two percentage points between them cannot be considered significant. The results of the present study illustrate the same issue from another angle. Cross-validation folds that mix the windows of the same subjects overestimate the test accuracy by about two percentage points, which is as large as the differences between most of the methods in Table~\ref{tab:literature}. A grouped cross-validation, in which all windows of a subject are in the same fold, would give a more honest basis for model selection.
+
+\subsection{Data sources}
+
+UCI HAR was recorded in a laboratory, with a single phone model, a fixed position on the waist and scripted activities performed by 30 young or middle aged volunteers~\cite{anguita2013}. These conditions explain why the six classes are almost linearly separable in the engineered feature space and why accuracies above 95\% are common. They also limit the conclusions that can be drawn for real use. Data recorded in real life with free orientation and placement of the phone is considerably harder~\cite{garciagonzalez2020}, and the activities of daily living include transitions and activities that are not among the six classes~\cite{reyesortiz2016}. The deep learning works partly address this by evaluating on additional data sets such as WISDM and OPPORTUNITY~\cite{zhao2018,xia2020,helmi2021}, while most SVM based works remain on UCI HAR alone.
+
+\subsection{Results and findings}
+
+Three findings emerge consistently from the literature and from the experiments. First, a well tuned SVM on the engineered features is at least as accurate as the deep learning models proposed for this data set, and the best reported results come from SVMs combined with feature selection~\cite{ahmed2020,helmi2021}. Deep networks have the advantage of not needing the 561 engineered features, which are expensive to compute on the device, but on UCI HAR they have not yet shown a clear accuracy advantage~\cite{ronao2016}. Second, a linear SVM is sufficient. The Pegasos implementation and LinearSVC both reach the accuracy of the Gaussian kernel baseline, and the implementation from scratch is within half a percentage point of the library, although it needs a large number of iterations and its hyperplanes are less well calibrated because of the missing bias term. Third, the confusion between sitting and standing is the dominant error for every model, with almost the same number of misclassified windows. Since a waist mounted phone sees an almost identical orientation of gravity in both postures, more complex classifiers cannot remove this error, and it has to be addressed through additional sensor positions or temporal context. The SHAP explanations make this reasoning explicit, since both models rely on physically meaningful signals and the two implementations, trained with different losses and solvers, agree closely on what matters, which suggests that the explanations describe the data rather than an artefact of one solver. A limitation of the method is that the closed form assumes independent features, while many of the 561 features are strongly correlated, so the importance of a group of correlated features can be shared among them in an arbitrary way.
+
+\section{Conclusions and further work}\label{conclusions}
+
+This report reviewed the SVM based and deep learning approaches to human activity recognition on the UCI HAR smartphone data set and presented an experimental comparison between a linear SVM trained with Pegasos and implemented from scratch and the LinearSVC implementation of scikit-learn. The implementation from scratch reaches a test accuracy of 96.2\% and a macro F-measure of 96.3\%, close to the 96.7\% of LinearSVC and to the published Gaussian kernel baseline, which confirms that the engineered features make the problem almost linearly separable. Both models fail mainly on sitting windows recognised as standing, exactly as the original baseline. The exact SHAP explanations show that both models rely mainly on the orientation of gravity and on the entropy of the jerk signals, that the misclassified sitting windows have a standing like gravity orientation and, through a deletion test, that the explanations are faithful to the models.
+
+Several directions are left for further work. The evaluation should use cross-validation grouped by subject, so that model selection is based on the same notion of generalisation as the test set. The Pegasos implementation could be extended with a bias term, a stopping criterion based on the duality gap and averaging of the iterates, which would improve the calibration of the individual hyperplanes and reduce the number of iterations. The explanations could guide feature selection, since a small set of features with high SHAP importance may reach almost the same accuracy at a much lower computational cost on the phone. Finally, the comparison should be repeated on real life data with free phone placement~\cite{garciagonzalez2020} and with postural transitions~\cite{reyesortiz2016}, and extended to kernel and deep models, for which SHAP has to be approximated and the faithfulness of the explanations becomes a real question.
+
+\section{Declaration of Generative AI and AI-assisted technologies in the writing process}\label{declaration}
+
+During the preparation of this work the author used Anthropic's Opus 5.5 in order to reword and reorganize passages of the text. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
+
+\footnotesize{
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+}
+
+\end{document}
