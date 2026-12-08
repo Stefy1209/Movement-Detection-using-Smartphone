@@ -1,0 +1,13 @@
+model,class,rank 1,rank 2,rank 3,rank 4,rank 5
+SVM (Pegasos),LAYING,tGravityAcc-energy-X,tGravityAcc-mean-X,tGravityAcc-min-X,tGravityAcc-max-X,angle-X-gravityMean
+SVM (Pegasos),SITTING,tBodyGyroJerk-entropy-X,fBodyGyro-entropy-X,tGravityAcc-energy-X,tGravityAcc-mean-X,tGravityAcc-max-X
+SVM (Pegasos),STANDING,tBodyGyroJerk-entropy-X,fBodyGyro-entropy-X,tBodyAccJerk-entropy-Z,tGravityAcc-energy-X,tGravityAcc-mean-Y
+SVM (Pegasos),WALKING,tBodyAccJerk-entropy-Z,tBodyAccJerk-entropy-X,fBodyAccJerk-entropy-Y,tBodyAccJerk-entropy-Y,tBodyAccJerkMag-entropy
+SVM (Pegasos),WALKING_DOWNSTAIRS,tBodyAccJerk-min-X,tBodyAccJerk-entropy-X,tBodyAcc-max-X,tBodyAccJerk-entropy-Z,tBodyAccJerk-max-X
+SVM (Pegasos),WALKING_UPSTAIRS,fBodyAccJerk-entropy-X,tBodyAccJerk-entropy-X,tBodyAccJerk-min-X,fBodyAcc-entropy-X,tBodyAcc-entropy-X
+LinearSVC (scikit-learn),LAYING,tGravityAcc-energy-X,tGravityAcc-mean-X,tGravityAcc-min-X,tGravityAcc-max-X,angle-X-gravityMean
+LinearSVC (scikit-learn),SITTING,tBodyGyroJerk-entropy-X,tGravityAcc-mean-X,fBodyGyro-entropy-X,tGravityAcc-max-X,tBodyAccJerk-entropy-Z
+LinearSVC (scikit-learn),STANDING,tBodyGyroJerk-entropy-X,fBodyGyro-entropy-X,tBodyAccJerk-entropy-Z,fBodyAcc-entropy-X,tGravityAcc-energy-X
+LinearSVC (scikit-learn),WALKING,tBodyAccJerk-entropy-Z,tBodyAccJerk-entropy-X,fBodyAccJerk-entropy-Y,tBodyAccJerk-entropy-Y,fBodyAccJerk-entropy-Z
+LinearSVC (scikit-learn),WALKING_DOWNSTAIRS,tBodyAccJerk-entropy-Z,tBodyAccJerk-min-X,tBodyAccJerk-entropy-X,tBodyAcc-correlation-X-Y,tBodyAcc-entropy-X
+LinearSVC (scikit-learn),WALKING_UPSTAIRS,fBodyAccJerk-entropy-X,tBodyAccJerk-min-X,tBodyAccJerk-entropy-X,tBodyAcc-entropy-X,fBodyAcc-entropy-X

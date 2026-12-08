@@ -1,0 +1,16 @@
+feature,share of mean |SHAP|
+tBodyGyroJerk-entropy-X,0.0317
+fBodyGyro-entropy-X,0.0246
+tGravityAcc-energy-X,0.0184
+tBodyAccJerk-entropy-Z,0.0163
+tGravityAcc-mean-Y,0.0143
+tGravityAcc-max-Y,0.0135
+tGravityAcc-min-Y,0.0134
+tGravityAcc-mean-X,0.0123
+tGravityAcc-min-X,0.0122
+tBodyAccJerk-entropy-X,0.0119
+tGravityAcc-max-X,0.0116
+tBodyGyroJerk-entropy-Y,0.0111
+fBodyGyro-entropy-Y,0.0110
+angle-X-gravityMean,0.0107
+fBodyAccJerk-entropy-X,0.0101

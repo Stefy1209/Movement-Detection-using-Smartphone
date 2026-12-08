@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+\setlist{nosep}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{Support Vector Machine Approaches to Human Activity Recognition\\Using Smartphone Sensors}}\\[0.2cm]
+  Ștefan-Lucian Grămadă, Babeș-Bolyai University\\
+  Outline of the oral presentation
+\end{center}
+
+\paragraph{1. Problem and goals.}
+Human activity recognition identifies what a person is doing (walking, walking upstairs, walking downstairs, sitting, standing, lying) from the accelerometer and gyroscope of a smartphone. It supports assisted living, fall detection, rehabilitation and fitness tracking, so the classifier has to be accurate and cheap enough to run on the phone. The study uses the UCI HAR data set: 30 volunteers, phone on the waist, 561 engineered features per 2.56\,s window, 7352 training windows from 21 subjects and 2947 test windows from 9 other subjects. The goals are to review the literature, to compare a linear SVM implemented from scratch with a library one and to explain the predictions.
+
+\paragraph{2. Literature.}
+The original Gaussian kernel SVM reaches 96\% on the test subjects. SVMs combined with feature selection (SFFS, GBOGWO) report about 98\%, while convolutional and recurrent networks on the raw signals report between 93.6\% and 95.8\%. All approaches confuse sitting and standing, and none of them explains its individual predictions.
+
+\paragraph{3. Method.}
+Both models are one-vs-rest linear SVMs with one hyperplane per activity. The first is trained with Pegasos, a stochastic sub-gradient method for the regularised hinge loss, implemented from scratch without a bias term. The second is LinearSVC from scikit-learn. The hyperparameters $C$ and the number of iterations $T$ are selected by stratified 10-fold cross-validation on the macro F-measure. The evaluated measures are precision, recall, F-measure and the ROC and precision-recall AUC, per class and per hyperplane, with 95\% confidence intervals. The outputs are explained with SHAP, which for linear models has the exact form $\phi_{kj} = w_{kj}(x_j - \mu_j)$, and the explanations are checked with a deletion test.
+
+\paragraph{4. Results.}
+On the test subjects Pegasos reaches 96.2\% accuracy and 96.3\% macro F-measure, LinearSVC 96.7\%, both at the level of the kernel baseline, so the features make the classes almost linearly separable. Cross-validation is about two points higher because its folds mix windows of the same subjects. The main error is sitting predicted as standing (58 of 491 windows, 57 in the original baseline).
+
+\paragraph{5. Explainability.}
+SHAP reproduces every score up to $10^{-13}$. Both models rely mainly on the gravity component of the acceleration (phone orientation) and on the entropy of the jerk signals, and they agree closely (Spearman correlation 0.92, 12 of the 15 top features shared). The misclassified sitting windows have a gravity orientation along the Y axis that resembles standing, so the error comes from the waist position of the phone. In the deletion test, replacing the single most important feature lowers the Pegasos accuracy from 96.2\% to 90.5\% and ten features to 58.5\%, while ten random features leave 96.0\%: the explanations are faithful.
+
+\paragraph{6. Conclusions and further work.}
+A linear SVM implemented from scratch is as accurate as the library and the kernel baseline, sitting and standing remain the dominant error and the SHAP explanations are exact, meaningful and faithful. Further work: cross-validation grouped by subject, Pegasos with a bias term and iterate averaging, SHAP-guided feature selection and evaluation on real-life data.
+
+\end{document}

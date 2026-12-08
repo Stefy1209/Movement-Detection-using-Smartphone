@@ -1,0 +1,11 @@
+feature,SVM (Pegasos),LinearSVC (scikit-learn)
+tGravityAcc-mean-Y,3.8686,0.9397
+tGravityAcc-min-Y,3.6232,0.7955
+tGravityAcc-max-Y,3.6209,0.8380
+tBodyGyroJerk-entropy-X,2.5290,1.9240
+angle-Y-gravityMean,1.7517,0.3664
+fBodyGyro-entropy-X,1.4820,0.5217
+tBodyGyro-entropy-X,0.9128,0.1461
+tBodyGyroJerk-arCoeff-X-1,0.8047,0.2023
+tBodyGyroJerk-arCoeff-Y-4,0.7964,0.1451
+tBodyGyro-arCoeff-X-1,0.6774,0.3232

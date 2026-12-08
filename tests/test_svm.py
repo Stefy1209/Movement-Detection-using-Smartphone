@@ -135,3 +135,17 @@ def test_single_class_raises_value_error():
     y = np.array(["WALKING", "WALKING", "WALKING"])
     with pytest.raises(ValueError):
         SVM(C=1.0).fit(X, y)
+
+
+def test_number_of_iterations_is_configurable():
+    X, y = three_clusters_2d()
+    a = SVM(C=1.0, T=10, seed=0).fit(X, y)
+    b = SVM(C=1.0, T=2000, seed=0).fit(X, y)
+    assert not np.array_equal(a.W_, b.W_)
+
+
+def test_default_number_of_iterations_is_unchanged():
+    X, y = three_clusters_2d()
+    a = SVM(C=1.0, seed=0).fit(X, y)
+    b = SVM(C=1.0, T=1000, seed=0).fit(X, y)
+    assert np.array_equal(a.W_, b.W_)
