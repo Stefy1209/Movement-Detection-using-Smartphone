@@ -1,0 +1,218 @@
+\documentclass[a4paper, 11pt]{article}
+\usepackage{geometry}
+\usepackage{url}
+\usepackage{color}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+
+\linespread{1}
+
+\geometry{a4paper,top=3cm,left=3cm,right=2.5cm,bottom=2cm}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=black,citecolor=blue}
+
+
+\title{\textbf{Laboratory assignment} \\[1ex] \large \textbf{Component 4}}
+
+\author{\textbf{Author: Ștefan-Lucian Grămadă}}
+
+\begin{document}
+
+\maketitle
+
+\section{Related Work Summary}
+
+This section summarises the approaches that classify the six activities of the UCI Human Activity Recognition data set, referred to as UCI HAR. The activities are walking, walking upstairs, walking downstairs, sitting, standing and laying. As Figure~\ref{fig:pipeline} shows, they fall into two groups: support vector machines, or SVMs, on engineered features, and deep learning models on the raw inertial signals. Their reported results are given in Table~\ref{tab:results}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, text width=4.4cm, minimum height=0.9cm, inner sep=4pt, execute at begin node={\hyphenpenalty=10000}},
+  sbox/.style={box, text width=1.75cm},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lbl/.style={font=\small\itshape}
+]
+\node[box, text width=5.6cm] (sig) at (0,0) {Accelerometer and gyroscope signals, sampled at 50\,Hz};
+\node[box] (win) at (0,-1.5) {Windows of 2.56\,s with 50\% overlap};
+% SVM-based branch
+\node[box] (feat) at (-3.6,-3.6) {Engineered features};
+\node[sbox] (sffs) at (-4.7,-5.0) {SFFS};
+\node[sbox] (gbo) at (-2.5,-5.0) {GBOGWO};
+\node[box] (svm) at (-3.6,-6.4) {Multiclass SVM};
+% deep learning branch
+\node[box] (raw) at (3.6,-3.6) {Raw signals of each window};
+\node[sbox] (cnn) at (1.37,-6.4) {Convnet};
+\node[sbox, text width=1.95cm] (lstm) at (3.6,-6.4) {\mbox{Res-Bidir-}\\LSTM};
+\node[sbox, text width=1.95cm] (lc) at (5.93,-6.4) {\mbox{LSTM-CNN}};
+\node[box] (act) at (0,-8.0) {Recognised activity};
+\node[lbl, anchor=east] at (-3.75,-2.75) {SVM-based approaches};
+\node[lbl, anchor=west] at (3.75,-2.75) {Deep learning approaches};
+% split after windowing
+\draw[thick] (win.south) -- (0,-2.35);
+\draw[thick] (-3.6,-2.35) -- (3.6,-2.35);
+\draw[arr] (-3.6,-2.35) -- (feat.north);
+\draw[arr] (3.6,-2.35) -- (raw.north);
+% feature selection and bypass
+\draw[arr] (feat.south -| sffs) -- (sffs.north);
+\draw[arr] (feat.south -| gbo) -- (gbo.north);
+\draw[arr] (sffs.south) -- (svm.north -| sffs);
+\draw[arr] (gbo.south) -- (svm.north -| gbo);
+\draw[arr] (feat.west) -- ++(-0.45,0) |- (svm.west);
+\node[lbl, font=\footnotesize\itshape, rotate=90, anchor=south] at (-6.5,-5.0) {no selection};
+% deep networks
+\draw[thick] (raw.south) -- (3.6,-5.3);
+\draw[thick] (1.37,-5.3) -- (5.93,-5.3);
+\draw[arr] (1.37,-5.3) -- (cnn.north);
+\draw[arr] (3.6,-5.3) -- (lstm.north);
+\draw[arr] (5.93,-5.3) -- (lc.north);
+% merge
+\draw[thick] (svm.south) -- (-3.6,-7.25);
+\draw[thick] (cnn.south) -- (1.37,-7.25);
+\draw[thick] (lstm.south) -- (3.6,-7.25);
+\draw[thick] (lc.south) -- (5.93,-7.25);
+\draw[thick] (-3.6,-7.25) -- (5.93,-7.25);
+\draw[arr] (0,-7.25) -- (act.north);
+\end{tikzpicture}
+\caption{Pipeline of the approaches evaluated on UCI HAR. The SVM-based approaches classify engineered features, while the deep learning approaches learn the features from the raw signals of each window.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Data set}
+
+This subsection describes the version of the data each work uses, its input and how it splits the data into training and test sets. Table~\ref{tab:protocol} summarises these choices. Some works also report results on other public activity recognition data sets, which are described where they first appear.
+
+\subsubsection{Anguita et al.}
+Anguita et al.~\cite{anguita2013} introduced UCI HAR. Thirty volunteers wore a smartphone on the waist, the accelerometer and gyroscope were sampled at 50\,Hz, and the signals were cut into windows of 2.56\,s with 50\% overlap. Each window is described by 561 time and frequency domain features. The data are split by volunteer, 21 for training and 9 for testing, giving 7352 training and 2947 test windows.
+
+\subsubsection{Ahmed et al.}
+Ahmed et al.~\cite{ahmed2020} work mainly on a 12-activity version of the data, recorded by the same group, which adds six postural transitions such as sit-to-stand and lie-to-sit. UCI HAR with six activities is used in an additional experiment. Instead of the 561 features, they compute 23 statistical features in the time and frequency domain on each of the six sensor axes, giving 138 features.
+
+\subsubsection{Helmi et al.}
+Helmi et al.~\cite{helmi2021} use the 561 features and the published training and test files, which they describe as a random 70/30 split. They also evaluate their method on WISDM, a second public data set in which 36 volunteers carried an Android phone in the front trouser pocket. Only its accelerometer was recorded, at 20\,Hz, for six activities including jogging. On WISDM they report a mean accuracy of 98.87\%, using a random forest instead of the SVM.
+
+\subsubsection{Ronao and Cho}
+Ronao and Cho~\cite{ronao2016} do not use the 561 features. Instead, they feed the six raw accelerometer and gyroscope channels of each window to the network, with the standard split.
+
+\subsubsection{Zhao et al.}
+Zhao et al.~\cite{zhao2018} use nine raw signals, the triaxial body acceleration, gravity acceleration and angular velocity, with the standard split. They also evaluate their model on OPPORTUNITY, a public data set recorded with many body-worn, object and ambient sensors, which contains 17 activities. On OPPORTUNITY they report an F1 score of 90.5\%.
+
+\subsubsection{Xia et al.}
+Xia et al.~\cite{xia2020} also use the raw signals, but split the volunteers 22/8 instead of 21/9. They also evaluate their model on WISDM and OPPORTUNITY, reaching 95.85\% and 92.63\% accuracy respectively.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X c@{}}
+\toprule
+\textbf{Work} & \textbf{Input} & \textbf{Train/test split} & \textbf{By subject} \\
+\midrule
+Anguita et al.~\cite{anguita2013} & 561 features & 21/9 volunteers & yes \\
+Ahmed et al.~\cite{ahmed2020} & own 138 features & random splits, same volunteers, described for their 12-activity data & no \\
+Helmi et al.~\cite{helmi2021} & 561 features & 21/9 volunteers, described as a random 70/30 split & yes \\
+Ronao and Cho~\cite{ronao2016} & 6 raw signals & 21/9 volunteers & yes \\
+Zhao et al.~\cite{zhao2018} & 9 raw signals & 21/9 volunteers & yes \\
+Xia et al.~\cite{xia2020} & raw signals & 22/8 volunteers & yes \\
+\bottomrule
+\end{tabularx}
+\caption{Input and train/test split used by each work on UCI HAR.}
+\label{tab:protocol}
+\end{table}
+
+\subsection{Approach and results}
+
+This subsection describes the model proposed in each work and the results it reports on UCI HAR. Table~\ref{tab:results} summarises the approaches and their overall results, and Table~\ref{tab:sitstand} the results for sitting and standing, giving the shared problem of misclassifing both of them.
+
+\subsubsection{Anguita et al.}
+A One-Vs-All multiclass SVM with Gaussian kernels, with hyperparameters chosen by 10-fold cross-validation, reaches 96\% accuracy on the 561 features. Laying is always recognised, while sitting has the lowest recall, 88\%, with 57 sitting windows classified as standing.
+
+\subsubsection{Ahmed et al.}
+A filter step followed by sequential floating forward search, or SFFS~\cite{pudil1994}, selects the features, which are then classified by a One-Vs-All SVM with a linear kernel. The model reaches 98.13\% accuracy on UCI HAR. On the 12-activity data, it reaches 96.81\% with feature selection and 90.84\% without.
+
+\subsubsection{Helmi et al.}
+GBOGWO combines the gradient-based optimizer~\cite{ahmadianfar2020} with grey wolf optimizer operators~\cite{mirjalili2014} to select features, and evaluates each feature subset with a multiclass SVM. On average 304 of the 561 features are kept, a reduction of 45.8\%, with 98\% accuracy and 98.13\% precision. The lowest recall is for sitting, 92.46\%.
+
+\subsubsection{Ronao and Cho}
+A convolutional network, or convnet, learns features from the raw signals, and a second variant also receives their FFT. An SVM on hand-crafted features is used for comparison. The convnet reaches 94.79\% accuracy, 95.75\% with the FFT input, and the SVM 94.61\%. On the moving activities the convnet reaches 99.66\%, but on the stationary ones only 89.91\%, compared to 94.91\% for the SVM.
+
+\subsubsection{Zhao et al.}
+A deep residual bidirectional LSTM reads the sequence in both directions, with residual connections between the stacked layers. It reaches 93.6\% accuracy and a 93.5\% F1 score, compared to 90.8\% for a plain LSTM.
+
+\subsubsection{Xia et al.}
+A two-layer LSTM followed by convolutional layers, with global average pooling instead of a fully connected layer and batch normalisation after it, reaches 95.78\% accuracy. Recall and precision for sitting and standing are between 92\% and 93\%.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+\textbf{Work} & \textbf{Feature selection} & \textbf{Classifier} & \textbf{Accuracy} \\
+\midrule
+Anguita et al.~\cite{anguita2013} & -- & Gaussian SVM & 96\% \\
+Ahmed et al.~\cite{ahmed2020} & filter + SFFS & linear SVM & 98.13\% \\
+Helmi et al.~\cite{helmi2021} & GBOGWO & multiclass SVM & 98\% \\
+Ronao and Cho~\cite{ronao2016} & -- & SVM & 94.61\% \\
+Ronao and Cho~\cite{ronao2016} & -- & convnet & 94.79\% \\
+Ronao and Cho~\cite{ronao2016} & -- & convnet, FFT input & 95.75\% \\
+Zhao et al.~\cite{zhao2018} & -- & res.\ bidir.\ LSTM & 93.6\% \\
+Xia et al.~\cite{xia2020} & -- & LSTM-CNN & 95.78\% \\
+\bottomrule
+\end{tabular}
+\caption{Approach and results reported on UCI HAR with six activities. Since the evaluation settings differ, the values are only approximately comparable.}
+\label{tab:results}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Work} & \textbf{Model} & \multicolumn{2}{c}{\textbf{Recall}} & \multicolumn{2}{c}{\textbf{Misclassified windows}} \\
+ & & Sitting & Standing & Si $\to$ St & St $\to$ Si \\
+\midrule
+Anguita et al.~\cite{anguita2013} & Gaussian SVM & 88\% & 97\% & 57 & -- \\
+Ahmed et al.~\cite{ahmed2020} & SFFS + SVM & 97.76\% & 97.18\% & -- & -- \\
+Helmi et al.~\cite{helmi2021} & GBOGWO + SVM & 92.46\% & 98.5\% & 36 & 8 \\
+Ronao and Cho~\cite{ronao2016} & SVM & 89.61\% & 95.11\% & 48 & 26 \\
+Ronao and Cho~\cite{ronao2016} & Convnet & 88.80\% & 93.23\% & 34 & 24 \\
+Zhao et al.~\cite{zhao2018} & Res.\ bidir.\ LSTM & 91.1\% & 88.4\% & 33 & 62 \\
+Xia et al.~\cite{xia2020} & LSTM-CNN & 92--93\% & 92--93\% & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Reported recall and confusion counts for sitting and standing on the UCI HAR test set. Si $\to$ St counts sitting windows classified as standing, and St $\to$ Si the reverse.}
+\label{tab:sitstand}
+\end{table}
+
+\subsection{Conclusion}
+
+This subsection gives the conclusions of each work and the explanations its authors offer for their results.
+
+\subsubsection{Anguita et al.}
+The authors attribute the confusion between sitting and standing to the position of the phone on the body.
+
+\subsubsection{Ahmed et al.}
+The authors conclude that the hybrid feature selection improves the accuracy of the SVM.
+
+\subsubsection{Helmi et al.}
+According to a Wilcoxon test, GBOGWO outperforms the other optimizers in the comparison while removing almost half of the features.
+
+\subsubsection{Ronao and Cho}
+The convnet is almost perfect on the moving activities, while the SVM is better on the stationary ones. The authors attribute this to the lower frequencies of the signals of stationary activities.
+
+\subsubsection{Zhao et al.}
+The residual and bidirectional connections improve on the plain LSTM. The authors note that sitting and standing look almost the same to a device worn on the belly.
+
+\subsubsection{Xia et al.}
+The model extracts features adaptively and has fewer parameters. The authors describe sitting and standing as similar from the perspective of motion sensors.
+
+\bibliographystyle{alpha}
+\bibliography{biblio}
+
+\end{document}
