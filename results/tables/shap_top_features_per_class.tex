@@ -1,0 +1,21 @@
+\begin{tabular}{lllllll}
+\toprule
+ &  & rank 1 & rank 2 & rank 3 & rank 4 & rank 5 \\
+model & class &  &  &  &  &  \\
+\midrule
+\multirow[t]{6}{*}{SVM (Pegasos)} & LAYING & tGravityAcc-energy-X & tGravityAcc-mean-X & tGravityAcc-min-X & tGravityAcc-max-X & angle-X-gravityMean \\
+ & SITTING & tBodyGyroJerk-entropy-X & fBodyGyro-entropy-X & tGravityAcc-energy-X & tGravityAcc-mean-X & tGravityAcc-max-X \\
+ & STANDING & tBodyGyroJerk-entropy-X & fBodyGyro-entropy-X & tBodyAccJerk-entropy-Z & tGravityAcc-energy-X & tGravityAcc-mean-Y \\
+ & WALKING & tBodyAccJerk-entropy-Z & tBodyAccJerk-entropy-X & fBodyAccJerk-entropy-Y & tBodyAccJerk-entropy-Y & tBodyAccJerkMag-entropy \\
+ & WALKING\_DOWNSTAIRS & tBodyAccJerk-min-X & tBodyAccJerk-entropy-X & tBodyAcc-max-X & tBodyAccJerk-entropy-Z & tBodyAccJerk-max-X \\
+ & WALKING\_UPSTAIRS & fBodyAccJerk-entropy-X & tBodyAccJerk-entropy-X & tBodyAccJerk-min-X & fBodyAcc-entropy-X & tBodyAcc-entropy-X \\
+\cline{1-7}
+\multirow[t]{6}{*}{LinearSVC (scikit-learn)} & LAYING & tGravityAcc-energy-X & tGravityAcc-mean-X & tGravityAcc-min-X & tGravityAcc-max-X & angle-X-gravityMean \\
+ & SITTING & tBodyGyroJerk-entropy-X & tGravityAcc-mean-X & fBodyGyro-entropy-X & tGravityAcc-max-X & tBodyAccJerk-entropy-Z \\
+ & STANDING & tBodyGyroJerk-entropy-X & fBodyGyro-entropy-X & tBodyAccJerk-entropy-Z & fBodyAcc-entropy-X & tGravityAcc-energy-X \\
+ & WALKING & tBodyAccJerk-entropy-Z & tBodyAccJerk-entropy-X & fBodyAccJerk-entropy-Y & tBodyAccJerk-entropy-Y & fBodyAccJerk-entropy-Z \\
+ & WALKING\_DOWNSTAIRS & tBodyAccJerk-entropy-Z & tBodyAccJerk-min-X & tBodyAccJerk-entropy-X & tBodyAcc-correlation-X-Y & tBodyAcc-entropy-X \\
+ & WALKING\_UPSTAIRS & fBodyAccJerk-entropy-X & tBodyAccJerk-min-X & tBodyAccJerk-entropy-X & tBodyAcc-entropy-X & fBodyAcc-entropy-X \\
+\cline{1-7}
+\bottomrule
+\end{tabular}

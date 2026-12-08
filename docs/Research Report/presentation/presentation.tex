@@ -1,0 +1,160 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\graphicspath{{../../../results/figures/}{../final/}}
+
+\title{Support Vector Machine Approaches to Human Activity Recognition Using Smartphone Sensors}
+\author{Ștefan-Lucian Grămadă}
+\institute{Babeș-Bolyai University, Faculty of Mathematics and Computer Science\\Machine Learning course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \centering
+  \includegraphics[height=1.2cm]{fmi.png}
+\end{frame}
+
+\begin{frame}{Problem and goals}
+  \begin{itemize}
+    \item \textbf{Human activity recognition}: which of 6 activities a person performs, from the phone's accelerometer and gyroscope
+    \item Uses: assisted living, fall alarms, rehabilitation, fitness; must run cheaply on the phone
+    \item \textbf{UCI HAR}: 30 volunteers, phone on the waist, 561 engineered features per 2.56\,s window
+    \item Train: 7352 windows (21 subjects), test: 2947 windows (9 new subjects)
+  \end{itemize}
+  \vspace{0.3cm}
+  \textbf{Goals}
+  \begin{enumerate}
+    \item Review SVM and deep learning approaches on UCI HAR
+    \item Linear SVM trained with Pegasos, implemented from scratch, vs.\ scikit-learn LinearSVC
+    \item Explain the predictions with SHAP and check that the explanations are faithful
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Literature: reported test accuracy on UCI HAR}
+  \centering
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Work & Model & Accuracy \\
+    \midrule
+    Anguita et al., 2013 & Gaussian SVM, 561 features & 96.00\% \\
+    Ahmed et al., 2020 & SFFS selection + SVM & 98.13\% \\
+    Helmi et al., 2021 & GBOGWO selection + SVM & 98.00\% \\
+    Ronao and Cho, 2016 & CNN, raw signals + FFT & 95.75\% \\
+    Zhao et al., 2018 & residual BiLSTM & 93.60\% \\
+    Xia et al., 2020 & LSTM + CNN & 95.78\% \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.4cm}
+  \begin{itemize}
+    \item SVMs on engineered features are as good as deep networks
+    \item Hardest pair everywhere: \textbf{sitting vs.\ standing}
+    \item None of the works explains individual predictions
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Method}
+  \begin{itemize}
+    \item One-vs-rest: one hyperplane per activity, $\hat{y} = \arg\max_k \, w_k^\top x + b_k$
+    \item \textbf{Pegasos}: stochastic sub-gradient on the regularised hinge loss
+      \[
+        w_{t+1} = (1 - \eta_t \lambda)\, w_t + \eta_t \, \mathbf{1}[y_{i} w_t^\top x_{i} < 1]\, y_{i} x_{i}, \qquad \eta_t = \tfrac{1}{\lambda t}
+      \]
+    \item Hyperparameters $C$ and $T$ by stratified 10-fold CV, macro F-measure, 95\% confidence intervals
+    \item Evaluated metrics: per class and per hyperplane P, R, F1, ROC and PR AUC
+    \item \textbf{SHAP} is exact for linear models: $\phi_{kj} = w_{kj}(x_j - \mu_j)$
+    \item Faithfulness: \emph{deletion test}, replace the top-SHAP features by their mean
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Results}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Test subjects & Pegasos & LinearSVC \\
+        \midrule
+        Accuracy & 96.2\% & 96.7\% \\
+        Macro F1 & 96.3\% & 96.7\% \\
+        ROC AUC & 0.996 & 0.997 \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.3cm}
+      \begin{itemize}
+        \item Linear SVM matches the 96\% Gaussian baseline
+        \item CV is $\sim$2 points higher: folds mix subjects
+        \item 58 of 491 sitting windows predicted as standing (baseline: 57)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{confusion_matrix_svm_pegasos.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{What do the models rely on?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{shap_signal_groups.pdf}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item SHAP reproduces every score exactly (error $10^{-13}$)
+        \item Top signals: \textbf{gravity} (phone orientation) and \textbf{jerk entropy} (irregular movement)
+        \item Lying: gravity along X, as physically expected
+        \item The two models agree: Spearman 0.92, 12 of the top 15 features shared
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Sitting vs.\ standing, and are the explanations faithful?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Misclassified sitting windows: \textbf{gravity along Y} pushes them towards standing
+        \item Upright trunk while sitting looks like standing to a waist phone
+        \item The error comes from the data, not the classifier
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Deletion test} (Pegasos)
+      \begin{itemize}
+        \item 1 top-SHAP feature removed: 96.2\% $\to$ 90.5\%
+        \item 10 features: 58.5\%, random 10: 96.0\%
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{shap_deletion_test.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Conclusions and further work}
+  \begin{itemize}
+    \item A from-scratch linear SVM reaches 96.2\%, within 0.5 points of LinearSVC and equal to the kernel baseline
+    \item Sitting vs.\ standing remains the main error for every model; it needs other sensor positions or temporal context
+    \item SHAP explanations are exact, physically meaningful and faithful
+  \end{itemize}
+  \vspace{0.3cm}
+  \textbf{Further work}
+  \begin{itemize}
+    \item Cross-validation grouped by subject
+    \item Pegasos with bias term and iterate averaging
+    \item SHAP-guided feature selection; real-life data
+  \end{itemize}
+  \vspace{0.3cm}
+  \centering\textbf{Thank you!}
+\end{frame}
+
+\end{document}
