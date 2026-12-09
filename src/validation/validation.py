@@ -10,12 +10,11 @@ from metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
-    sensitivity_score,
     specificity_score,
 )
 
-METRICS = ("accuracy", "precision", "recall", "sensitivity", "f1", "auc", "auprc")
-HYPERPLANE_METRICS = ("accuracy", "precision", "recall", "sensitivity", "specificity", "f1", "auc", "auprc")
+METRICS = ("accuracy", "precision", "recall", "f1", "auc", "auprc")
+HYPERPLANE_METRICS = ("accuracy", "precision", "recall", "specificity", "f1", "auc", "auprc")
 
 
 def stratified_k_fold(y, k=10, seed=0):
@@ -48,7 +47,6 @@ def evaluate_model(model, X_test, y_test, average="macro"):
         "accuracy": accuracy_score(y_test, y_pred),
         "precision": precision_score(y_test, y_pred, average=average, labels=classes),
         "recall": recall_score(y_test, y_pred, average=average, labels=classes),
-        "sensitivity": sensitivity_score(y_test, y_pred, average=average, labels=classes),
         "f1": f1_score(y_test, y_pred, average=average, labels=classes),
         "auc": roc_auc_score(y_test, scores, classes=classes, average=average),
         "auprc": average_precision_score(y_test, scores, classes=classes, average=average),
@@ -67,7 +65,6 @@ def evaluate_hyperplanes(model, X_test, y_test):
             "accuracy": accuracy_score(y_true, y_pred),
             "precision": precision_score(y_true, y_pred, labels=[1]),
             "recall": recall_score(y_true, y_pred, labels=[1]),
-            "sensitivity": sensitivity_score(y_true, y_pred, labels=[1]),
             "specificity": specificity_score(y_true, y_pred, labels=[1]),
             "f1": f1_score(y_true, y_pred, labels=[1]),
             "auc": roc_auc_score(y_true, scores[:, k], classes=[0, 1]),

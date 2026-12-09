@@ -87,10 +87,6 @@ def precision_score(y_true, y_pred, average="macro", labels=None):
     return _average_scores(per_class, tp + fn, average, micro)
 
 
-def sensitivity_score(y_true, y_pred, average="macro", labels=None):
-    return recall_score(y_true, y_pred, average=average, labels=labels)
-
-
 def specificity_score(y_true, y_pred, average="macro", labels=None):
     _check_average(average)
     labels, tp, fp, tn, fn = _per_class_counts(y_true, y_pred, labels)
@@ -110,6 +106,7 @@ def recall_score(y_true, y_pred, average="macro", labels=None):
 
 
 def f1_score(y_true, y_pred, average="macro", labels=None):
+    # The harmonic mean between precision and recall simplified
     _check_average(average)
     labels, tp, fp, tn, fn = _per_class_counts(y_true, y_pred, labels)
 
