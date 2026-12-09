@@ -137,7 +137,6 @@ def test_hyperplanes_are_evaluated_as_binary_classifiers_by_hand():
     assert a["accuracy"] == pytest.approx(3 / 4)
     assert a["precision"] == pytest.approx(2 / 3)
     assert a["recall"] == pytest.approx(1.0)
-    assert a["sensitivity"] == pytest.approx(1.0)
     assert a["specificity"] == pytest.approx(1 / 2)
     assert a["f1"] == pytest.approx(0.8)
     assert a["auc"] == pytest.approx(1.0)

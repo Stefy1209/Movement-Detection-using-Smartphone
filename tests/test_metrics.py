@@ -18,7 +18,6 @@ from metrics import (  # noqa: E402
     recall_score,
     roc_auc_score,
     roc_curve,
-    sensitivity_score,
     specificity_score,
 )
 
@@ -93,12 +92,6 @@ def test_perfect_predictions_give_ones():
     assert accuracy_score(Y_TRUE, Y_TRUE) == 1.0
     assert precision_score(Y_TRUE, Y_TRUE) == 1.0
     assert recall_score(Y_TRUE, Y_TRUE) == 1.0
-
-
-def test_sensitivity_is_recall():
-    for average in (None, "macro", "micro", "weighted"):
-        assert sensitivity_score(Y_TRUE, Y_PRED, average=average) == pytest.approx(
-            recall_score(Y_TRUE, Y_PRED, average=average))
 
 
 def test_specificity_per_class_by_hand():
