@@ -9,28 +9,112 @@
 \geometry{a4paper,top=3cm,left=3cm,right=2.5cm,bottom=2cm}
 
 \usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
 \hypersetup{colorlinks,linkcolor=black,citecolor=blue}
 
 
-\title{\textbf{Laboratory assignment} \\[1ex] \large \textbf{Component} \textcolor{red}{to be added}}
+\title{\textbf{Laboratory assignment} \\[1ex] \large \textbf{Component 5}}
 
-\author{\textbf{Authors:} \textcolor{red}{to be added}\\ \textbf{Group:} \textcolor{red}{to be added}}
+\author{\textbf{Author: Ștefan-Lucian Grămadă}}
 
 \begin{document}
 
 \maketitle
 
-\section{\textcolor{red}{First learning task (member 1)}}
+\section{Details about the SVM model implemented from scratch}
 
-\textcolor{red}{Please add a subsection for each  requirement}
+\subsection{Architecture and Specific Details}
 
- 
-\section{\textcolor{red}{Second learning task (member 2)}}
+The Support Vector Machine is an algorithm that finds the hyperplane that separates two categories of points in an n-dimensional space with the maximal margin, that is, the largest distance to the closest points of each category, also known as the support vectors. A point is classified according to the side of the hyperplane on which it lies. Although the algorithm is designed for two categories, it can be generalised to more than two using the \textbf{one vs. rest} or \textbf{one vs. one} paradigms.
 
-\textcolor{red}{Please add a subsection for each  requirement}
+In general, the maximal margin hyperplane is defined as
+\begin{equation} w^\top x + b = 0 \end{equation}
+where
+\begin{itemize}
+    \item $x \in \mathbb{R}^n$ is a point (feature vector),
+    \item $w \in \mathbb{R}^n$ is the normal vector of the hyperplane, which gives its orientation,
+    \item $b \in \mathbb{R}$ is the bias, which shifts the hyperplane away from the origin.
+\end{itemize}
+
+The maximal margin hyperplane is found by solving the following optimisation problem:
+\begin{equation}
+\min_{w,\,b} \; \frac{1}{2}\|w\|^2 + C \sum_{i=1}^{m} \max\left(0,\; 1 - y_i \left(w^\top x_i + b\right)\right)
+\end{equation}
+where
+\begin{itemize}
+    \item $m$ is the number of training points,
+    \item $x_i \in \mathbb{R}^n$ is the $i$-th training point and $y_i \in \{-1, +1\}$ is its label,
+    \item $\frac{1}{2}\|w\|^2$ is minimised in order to maximise the margin, which equals $2/\|w\|$,
+    \item $\max\left(0,\; 1 - y_i (w^\top x_i + b)\right)$ is the hinge loss, which penalises the points that lie inside the margin or on the wrong side of the hyperplane,
+    \item $C > 0$ is a hyper-parameter that controls the trade-off between a wide margin and few margin violations.
+\end{itemize}
+
+This formulation represents a linear SVM. In the literature, there are also non-linear SVMs, which use kernel functions to implicitly map the points into a higher-dimensional space, where categories that are not linearly separable in the original space may become linearly separable. However, the model implemented from scratch is a linear SVM and does not use a kernel function.
+
+For the learning task of this project, the general algorithm is instantiated as follows. Each instance is a feature vector $x \in [-1, 1]^{561}$, so $n = 561$, and there are $K = 6$ categories or activities. Following the one vs.\ rest paradigm, six binary problems are solved. For each category $c \in \{1, \dots, 6\}$, the points of category $c$ are labelled $+1$ and all the other points $-1$. This results in six hyperplanes $w_c^\top x = 0$, with $w_c \in \mathbb{R}^{561}$, stored as the rows of the matrix
+\begin{equation}
+W = \left[w_1, \dots, w_6\right]^\top \in \mathbb{R}^{6 \times 561},
+\end{equation}
+and a point $x$ is assigned to the category with the highest score:
+\begin{equation}
+\hat{y} = \arg\max_{c \in \{1, \dots, 6\}} \left(W x\right)_c .
+\end{equation}
+
+Note that, in this implementation, the optimisation problem does not contain a bias term, because the Pegasos algorithm is formulated and analysed without one, and only discusses it as an extension. This keeps the objective strongly convex, which guarantees the convergence of the method. However, all the hyperplanes are constrained to pass through the origin.
+
+Instead of solving the dual quadratic programming problem, as traditional SVM solvers do, each $w_c$ is approximated using Pegasos, the stochastic sub-gradient method proposed by Shalev-Shwartz et al.~\cite{Shalev-Shwartz2011}, which minimises the equivalent problem
+\begin{equation}
+\min_{w} \; \frac{\lambda}{2}\|w\|^2 + \frac{1}{m} \sum_{i=1}^{m} \max\left(0,\; 1 - y_i\, w^\top x_i\right), \qquad \lambda = \frac{1}{Cm}.
+\end{equation}
+Starting from $w_1 = 0$, at each iteration $t = 1, \dots, T$ a training point $(x_i, y_i)$ is sampled uniformly at random and, with step size $\eta_t = \frac{1}{\lambda t}$, the weight vector is updated as
+\begin{equation}
+w_{t+1} =
+\begin{cases}
+(1 - \eta_t \lambda)\, w_t + \eta_t\, y_i x_i, & \text{if } y_i\, w_t^\top x_i < 1,\\
+(1 - \eta_t \lambda)\, w_t, & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+Table~\ref{tab:general-vs-impl} compares the general algorithm with the implementation using only NumPy.
+
+\begin{table}[h]
+\centering
+\caption{The general linear SVM compared to the implementation.}
+\label{tab:general-vs-impl}
+\begin{tabular}{lll}
+\toprule
+ & \textbf{General} & \textbf{Implementation} \\
+\midrule
+Number of categories & 2 & $K = 6$ (one vs.\ rest) \\
+Number of hyperplanes & 1 & 6 \\
+Hyperplane & $w^\top x + b = 0$ & $w_c^\top x = 0$ (no bias) \\
+Size of a weight vector & $w \in \mathbb{R}^n$, $b \in \mathbb{R}$ & $w_c \in \mathbb{R}^{561}$ \\
+Learned parameters & $n + 1$ & $6 \times 561 = 3366$ \\
+Prediction & $\operatorname{sign}(w^\top x + b)$ & $\arg\max_c\, w_c^\top x$ \\
+Solver & dual QP & Pegasos, 1 point per iteration \\
+Hyper-parameters & $C$ & $C$, $T$ (default $1000$) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 
-\cite{2018_Tolstikhin}
+\subsection{Hyper-Parameters settings and optimization}
+
+
+\section{Experimental Results}
+
+
+\section{Discussion}
+
+\subsection{The Machine Learning model implemented from scratch}
+
+\subsubsection{Analysis and Interpretation of the obtained performance}
+
+\subsubsection{Explainability of the model outputs}
+
+\subsubsection{Comparison to related work}
 
 \bibliographystyle{alpha}
 \bibliography{biblio}
