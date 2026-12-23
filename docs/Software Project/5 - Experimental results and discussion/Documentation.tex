@@ -12,6 +12,7 @@
 \usepackage{amssymb}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \hypersetup{colorlinks,linkcolor=black,citecolor=blue}
 
 
@@ -102,6 +103,58 @@ Hyper-parameters & $C$ & $C$, $T$ (default $1000$) \\
 
 \subsection{Hyper-Parameters settings and optimization}
 
+Both models were tuned with the same methodology. The library model is \texttt{LinearSVC} from scikit-learn, configured with the hinge loss and without a bias term, so that it minimises the same objective as the model implemented from scratch. The meaning of the hyper-parameters is given in Table~\ref{tab:hp-meaning}.
+
+\begin{table}[h]
+\centering
+\caption{Meaning of the hyper-parameters.}
+\label{tab:hp-meaning}
+\begin{tabular}{llp{8cm}}
+\toprule
+\textbf{Hyper-parameter} & \textbf{Model} & \textbf{Meaning} \\
+\midrule
+$C$ & both & Trade-off between a wide margin and few margin violations \\
+$T$ & scratch & Number of Pegasos iterations for each one vs.\ rest classifier \\
+\texttt{max\_iter} & library & Maximum number of iterations of the solver \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A grid search was performed for each model over the sets of values below. Each pair was evaluated with 10-fold cross-validation on the training subset only. The test subset was not used for tuning. The folds are split by volunteer, so that every fold is validated on people not seen during training. The score of a pair is the mean macro F1-score over the 10 folds.
+
+For the model implemented from scratch:
+\begin{align*}
+C &\in \{0.01, 0.1, 1, 2, 3, 4, 5, 10, 25, 50, 75, 100\},\\
+T &\in \{1000, 2500, 5000, 7500, 10000, 12500, 15000,\\
+ &\qquad 20000, 30000, 35000, 40000, 45000, 50000\}.
+\end{align*}
+For the library model:
+\begin{align*}
+C &\in \{0.01, 0.1, 1, 2, 3, 4, 5, 10, 25, 50, 75, 100\},\\
+\texttt{max\_iter} &\in \{10, 25, 50, 100, 250, 500, 1000, 2500, 5000\}.
+\end{align*}
+
+Many pairs obtain scores that are within one standard error of each other. In this case, the one-standard-error rule~\cite{Hastie_2009} chooses the pair with the lowest $C$ among them, which is the most regularised model.
+
+Figures~\ref{fig:f1-T} and~\ref{fig:f1-max-iter} show the mean F1-score for four representative values of $C$ for each model.
+
+For the model implemented from scratch, the highest mean F1-score is 0.9295, for $C = 5$ and $T = 40000$. The lowest $C$ within one standard error is 0.01, so $C = 0.01$ and $T = 30000$ were selected, with a mean F1-score of 0.9240 and a standard deviation of 0.0659.
+
+For the library model, all 108 pairs are within one standard error of the best score, 0.9424. Since $C = 0.01$ has the lowest mean score over all values of \texttt{max\_iter}, the next lowest value was selected, $C = 0.1$ with $\texttt{max\_iter} = 100$, with a mean F1-score of 0.9420 and a standard deviation of 0.0599.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/f1_vs_T.png}
+\caption{Mean macro F1-score over the 10 folds for the model implemented from scratch, for the best $C = 5$, the selected $C = 0.01$, an intermediate $C = 1$ and the worst $C = 4$.}
+\label{fig:f1-T}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/linear_svc_f1_vs_max_iter.png}
+\caption{Mean macro F1-score over the 10 folds for the library model, for the best $C = 1$, the selected $C = 0.1$, $C = 100$ as a representative of the large values of $C$, which reach the same highest score, and the worst $C = 0.01$. For $\texttt{max\_iter} \le 100$ the curves for $C = 1$ and $C = 100$ coincide.}
+\label{fig:f1-max-iter}
+\end{figure}
 
 \section{Experimental Results}
 
