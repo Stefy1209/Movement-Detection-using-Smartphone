@@ -102,6 +102,7 @@ Hyper-parameters & $C$ & $C$, $T$ (default $1000$) \\
 
 
 \subsection{Hyper-Parameters settings and optimization}
+\label{sec:hp}
 
 Both models were tuned with the same methodology. The library model is \texttt{LinearSVC} from scikit-learn, configured with the hinge loss and without a bias term, so that it minimises the same objective as the model implemented from scratch. The meaning of the hyper-parameters is given in Table~\ref{tab:hp-meaning}.
 
@@ -158,6 +159,238 @@ For the library model, all 108 pairs are within one standard error of the best s
 
 \section{Experimental Results}
 
+Both models were evaluated with the same methodology. They were trained on the training subset with the hyper-parameters selected in Section~\ref{sec:hp}, shown in Table~\ref{tab:final-hp}, and tested on the test subset.
+
+\begin{table}[!htbp]
+\centering
+\caption{Hyper-parameters of the evaluated models.}
+\label{tab:final-hp}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Hyper-parameter} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+$C$ & 0.01 & 0.1 \\
+$T$ & 30000 & -- \\
+\texttt{max\_iter} & -- & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:test-precision} to~\ref{tab:test-auprc} give the results per activity for each metric, and Table~\ref{tab:test-macro} compares the accuracy and the macro results of the two models. The best value of each row is in bold. Figure~\ref{fig:cm} shows the confusion matrices, and Figures~\ref{fig:roc} and~\ref{fig:pr} show the ROC and precision-recall curves.
+
+\begin{table}[!htbp]
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Activity} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+Walking & 87.57 & \textbf{93.76} \\
+Walking upstairs & 97.89 & \textbf{98.02} \\
+Walking downstairs & 97.85 & \textbf{100.00} \\
+Sitting & 87.15 & \textbf{96.84} \\
+Standing & \textbf{96.36} & 90.05 \\
+Laying & 98.90 & \textbf{99.81} \\
+\midrule Macro & 94.28 & \textbf{96.42} \\
+\bottomrule
+\end{tabular}
+\caption{Precision on the test subset, in \%.}
+\label{tab:test-precision}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Activity} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+Walking & 99.40 & \textbf{100.00} \\
+Walking upstairs & 88.75 & \textbf{94.69} \\
+Walking downstairs & \textbf{97.38} & \textbf{97.38} \\
+Sitting & \textbf{93.89} & 87.37 \\
+Standing & 84.59 & \textbf{96.99} \\
+Laying & \textbf{100.00} & \textbf{100.00} \\
+\midrule Macro & 94.00 & \textbf{96.07} \\
+\bottomrule
+\end{tabular}
+\caption{Recall (sensitivity) on the test subset, in \%.}
+\label{tab:test-recall}
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Activity} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+Walking & 97.14 & \textbf{98.65} \\
+Walking upstairs & \textbf{99.64} & \textbf{99.64} \\
+Walking downstairs & 99.64 & \textbf{100.00} \\
+Sitting & 97.23 & \textbf{99.43} \\
+Standing & \textbf{99.30} & 97.64 \\
+Laying & 99.75 & \textbf{99.96} \\
+\midrule Macro & 98.78 & \textbf{99.22} \\
+\bottomrule
+\end{tabular}
+\caption{Specificity on the test subset, in \%.}
+\label{tab:test-specificity}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Activity} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+Walking & 93.11 & \textbf{96.78} \\
+Walking upstairs & 93.10 & \textbf{96.33} \\
+Walking downstairs & 97.61 & \textbf{98.67} \\
+Sitting & 90.39 & \textbf{91.86} \\
+Standing & 90.09 & \textbf{93.39} \\
+Laying & 99.44 & \textbf{99.91} \\
+\midrule Macro & 93.96 & \textbf{96.16} \\
+\bottomrule
+\end{tabular}
+\caption{F1-score on the test subset, in \%.}
+\label{tab:test-f1}
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Activity} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+Walking & \textbf{99.96} & \textbf{99.96} \\
+Walking upstairs & 99.67 & \textbf{99.89} \\
+Walking downstairs & 99.78 & \textbf{99.93} \\
+Sitting & \textbf{98.67} & 98.24 \\
+Standing & 99.39 & \textbf{99.54} \\
+Laying & \textbf{100.00} & \textbf{100.00} \\
+\midrule Macro & 99.58 & \textbf{99.59} \\
+\bottomrule
+\end{tabular}
+\caption{AUROC on the test subset, in \%.}
+\label{tab:test-auroc}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Activity} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+Walking & 99.79 & \textbf{99.80} \\
+Walking upstairs & 96.86 & \textbf{98.83} \\
+Walking downstairs & 98.83 & \textbf{99.63} \\
+Sitting & 95.63 & \textbf{96.19} \\
+Standing & \textbf{97.70} & 97.57 \\
+Laying & \textbf{100.00} & \textbf{100.00} \\
+\midrule Macro & 98.14 & \textbf{98.67} \\
+\bottomrule
+\end{tabular}
+\caption{AUPRC on the test subset, in \%.}
+\label{tab:test-auprc}
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Accuracy and macro-averaged metrics on the test subset, in \%.}
+\label{tab:test-macro}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Scratch} & \textbf{Library} \\
+\midrule
+Accuracy & 93.93 & \textbf{96.13} \\
+Precision & 94.28 & \textbf{96.42} \\
+Recall (sensitivity) & 94.00 & \textbf{96.07} \\
+Specificity & 98.78 & \textbf{99.22} \\
+F1-score & 93.96 & \textbf{96.16} \\
+AUROC & 99.58 & \textbf{99.59} \\
+AUPRC & 98.14 & \textbf{98.67} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cv-macro} gives the results of a 10-fold cross-validation of the two models on the whole dataset. The folds are grouped by volunteer, each with 3 of the 30 volunteers. The hyper-parameters were selected on the 21 training volunteers, who are also part of these folds, so these results can be slightly optimistic. Each value is the mean and the standard deviation over the folds, together with the 95\% confidence interval of the mean, computed with the Student $t$ distribution with 9 degrees of freedom.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Accuracy and macro-averaged metrics in the 10-fold cross-validation, in \%.}
+\label{tab:cv-macro}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Scratch}} & \multicolumn{2}{c}{\textbf{Library}} \\
+\textbf{Metric} & Mean $\pm$ std & 95\% CI & Mean $\pm$ std & 95\% CI \\
+\midrule
+Accuracy & 92.42 $\pm$ 2.51 & [90.63, 94.22] & \textbf{96.00 $\pm$ 2.28} & [94.37, 97.63] \\
+Precision & 93.56 $\pm$ 2.12 & [92.04, 95.07] & \textbf{96.35 $\pm$ 1.93} & [94.97, 97.73] \\
+Recall (sensitivity) & 92.47 $\pm$ 2.63 & [90.59, 94.35] & \textbf{96.07 $\pm$ 2.29} & [94.43, 97.71] \\
+Specificity & 98.48 $\pm$ 0.50 & [98.12, 98.84] & \textbf{99.20 $\pm$ 0.45} & [98.87, 99.52] \\
+F1-score & 92.35 $\pm$ 2.64 & [90.46, 94.24] & \textbf{96.03 $\pm$ 2.39} & [94.32, 97.74] \\
+AUROC & 99.58 $\pm$ 0.28 & [99.38, 99.78] & \textbf{99.74 $\pm$ 0.20} & [99.60, 99.89] \\
+AUPRC & 98.17 $\pm$ 1.17 & [97.34, 99.01] & \textbf{98.96 $\pm$ 0.83} & [98.36, 99.55] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/confusion_matrix_scratch.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/confusion_matrix_library.png}
+\end{minipage}
+\caption{Confusion matrices on the test subset of the model implemented from scratch, left, and of the library model, right.}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/roc_scratch.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/roc_library.png}
+\end{minipage}
+\caption{ROC curves on the test subset of the model implemented from scratch, left, and of the library model, right.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/pr_scratch.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../../../results/evaluation/figures/pr_library.png}
+\end{minipage}
+\caption{Precision-recall curves on the test subset of the model implemented from scratch, left, and of the library model, right.}
+\label{fig:pr}
+\end{figure}
 
 \section{Discussion}
 
